@@ -208,6 +208,36 @@ export const DockAbstractAppIcon = GObject.registerClass({
         this._progressOverlayArea = null;
         this._progress = 0;
 
+        this.connect('notify::hover', () => {
+            const iconBin = this.icon?._iconBin;
+            if (!iconBin)
+                return;
+
+            iconBin.set_pivot_point(0.5, 0.5);
+            iconBin.remove_all_transitions();
+
+            const targetScale = this.hover ? 1.15 : 1.0;
+            const targetY = this.hover ? -5 : 0;
+
+            if (!St.Settings.get().enable_animations) {
+                iconBin.set_scale(targetScale, targetScale);
+                iconBin.translation_y = targetY;
+                return;
+            }
+
+            iconBin.ease({
+                scale_x: targetScale,
+                scale_y: targetScale,
+                translation_y: targetY,
+                duration: this.hover ? 150 : 180,
+                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            });
+        });
+
+        this.connect('destroy', () => {
+            this.icon?._iconBin?.remove_all_transitions();
+        });
+
         [
             'apply-custom-theme',
             'running-indicator-style',
