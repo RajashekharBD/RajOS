@@ -1215,13 +1215,15 @@ const DockedDash = GObject.registerClass({
         if (this._isHorizontal) {
             this.width = Math.round(fraction * workArea.width);
 
-            const floatingMargin = !extendHeight && this._position === St.Side.BOTTOM
+            const floatingMargin = !extendHeight
                 ? Math.max(0, DockManager.settings.floatingMargin ?? 0)
                 : 0;
 
             let posY = this._monitor.y;
             if (this._position === St.Side.BOTTOM)
                 posY += this._monitor.height - floatingMargin;
+            else if (this._position === St.Side.TOP)
+                posY += floatingMargin;
 
             this.x = workArea.x + Math.round((1 - fraction) / 2 * workArea.width);
             this.y = posY;
@@ -1241,9 +1243,15 @@ const DockedDash = GObject.registerClass({
         } else {
             this.height = Math.round(fraction * workArea.height);
 
+            const floatingMargin = !extendHeight
+                ? Math.max(0, DockManager.settings.floatingMargin ?? 0)
+                : 0;
+
             let posX = this._monitor.x;
             if (this._position === St.Side.RIGHT)
-                posX += this._monitor.width;
+                posX += this._monitor.width - floatingMargin;
+            else if (this._position === St.Side.LEFT)
+                posX += floatingMargin;
 
             this.x = posX;
             this.y = workArea.y + Math.round((1 - fraction) / 2 * workArea.height);
@@ -1251,9 +1259,14 @@ const DockedDash = GObject.registerClass({
             if (extendHeight) {
                 this.dash._container.set_height(this.height);
                 this.add_style_class_name('extended');
+                this.remove_style_class_name('floating');
             } else {
                 this.dash._container.set_height(-1);
                 this.remove_style_class_name('extended');
+                if (floatingMargin > 0)
+                    this.add_style_class_name('floating');
+                else
+                    this.remove_style_class_name('floating');
             }
         }
     }
@@ -1263,17 +1276,17 @@ const DockedDash = GObject.registerClass({
             return;
 
         const {desktopIconsUsableArea} = DockManager.getDefault();
-        const floatingMargin = !DockManager.settings.dockExtended && this._position === St.Side.BOTTOM
+        const floatingMargin = !DockManager.settings.dockExtended
             ? Math.max(0, DockManager.settings.floatingMargin ?? 0)
             : 0;
         if (this._position === St.Side.BOTTOM)
             desktopIconsUsableArea.setMargins(this.monitorIndex, 0, this._box.height + floatingMargin, 0, 0);
         else if (this._position === St.Side.TOP)
-            desktopIconsUsableArea.setMargins(this.monitorIndex, this._box.height, 0, 0, 0);
+            desktopIconsUsableArea.setMargins(this.monitorIndex, this._box.height + floatingMargin, 0, 0, 0);
         else if (this._position === St.Side.RIGHT)
-            desktopIconsUsableArea.setMargins(this.monitorIndex, 0, 0, 0, this._box.width);
+            desktopIconsUsableArea.setMargins(this.monitorIndex, 0, 0, 0, this._box.width + floatingMargin);
         else if (this._position === St.Side.LEFT)
-            desktopIconsUsableArea.setMargins(this.monitorIndex, 0, 0, this._box.width, 0);
+            desktopIconsUsableArea.setMargins(this.monitorIndex, 0, 0, this._box.width + floatingMargin, 0);
     }
 
     _updateStaticBox() {

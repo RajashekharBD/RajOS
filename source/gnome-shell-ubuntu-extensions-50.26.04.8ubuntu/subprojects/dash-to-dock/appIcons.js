@@ -223,11 +223,24 @@ export const DockAbstractAppIcon = GObject.registerClass({
             const hoverLift = dockSettings.hoverLift ?? 5;
             const hoverDuration = dockSettings.hoverDuration ?? 150;
 
+            const pos = dockSettings.dockPosition ?? 'BOTTOM';
             const targetScale = this.hover ? hoverScale : 1.0;
-            const targetY = this.hover ? -hoverLift : 0;
+            let targetX = 0;
+            let targetY = 0;
+            if (this.hover) {
+                if (pos === 'TOP')
+                    targetY = hoverLift;
+                else if (pos === 'LEFT')
+                    targetX = hoverLift;
+                else if (pos === 'RIGHT')
+                    targetX = -hoverLift;
+                else
+                    targetY = -hoverLift;
+            }
 
             if (!animEnabled) {
                 iconBin.set_scale(targetScale, targetScale);
+                iconBin.translation_x = targetX;
                 iconBin.translation_y = targetY;
                 return;
             }
@@ -235,6 +248,7 @@ export const DockAbstractAppIcon = GObject.registerClass({
             iconBin.ease({
                 scale_x: targetScale,
                 scale_y: targetScale,
+                translation_x: targetX,
                 translation_y: targetY,
                 duration: this.hover ? hoverDuration : Math.round(hoverDuration * 1.2),
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
