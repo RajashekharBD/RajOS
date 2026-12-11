@@ -156,7 +156,34 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
             settings, 'show-show-apps-button', _('Show Application Launcher')
         ));
 
-        // 5. Reset
+        // 5. Launcher
+        const launcherGroup = new Adw.PreferencesGroup({
+            title: _('Launcher'),
+            description: _('Customize the RajOS floating application launcher'),
+        });
+        page.add(launcherGroup);
+
+        launcherGroup.add(this._createSwitchRow(
+            settings, 'enable-rajos-launcher', _('Enable RajOS Floating Launcher')
+        ));
+        launcherGroup.add(this._createIntSpinRow(
+            settings, 'launcher-width', _('Launcher Width (px)'),
+            420, 900, 10
+        ));
+        launcherGroup.add(this._createIntSpinRow(
+            settings, 'launcher-height', _('Launcher Height (px)'),
+            360, 800, 10
+        ));
+        launcherGroup.add(this._createDoubleSpinRow(
+            settings, 'launcher-opacity', _('Launcher Opacity'),
+            0.2, 1.0, 0.05, 2
+        ));
+        launcherGroup.add(this._createIntSpinRow(
+            settings, 'launcher-radius', _('Launcher Corner Radius (px)'),
+            0, 36, 1
+        ));
+
+        // 6. Reset
         const resetGroup = new Adw.PreferencesGroup({
             title: _('Reset'),
         });
@@ -180,6 +207,8 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
                 'hover-animation-enabled', 'hover-scale', 'hover-lift',
                 'hover-duration', 'intellihide',
                 'show-running', 'show-trash', 'show-mounts', 'show-show-apps-button',
+                'enable-rajos-launcher', 'launcher-width', 'launcher-height',
+                'launcher-opacity', 'launcher-radius',
             ];
             for (const key of keys)
                 settings.reset(key);
