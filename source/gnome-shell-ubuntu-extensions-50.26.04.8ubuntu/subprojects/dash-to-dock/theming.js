@@ -322,7 +322,10 @@ export class ThemeManager {
         if (!defaultTransparency && !fixedTransparency) {
             this._transparency.enable();
         } else {
-            newStyle = `${newStyle}background-color:${this._customizedBackground}; ` +
+            const bgColor = settings.backgroundOpacity <= 0
+                ? 'transparent'
+                : this._customizedBackground;
+            newStyle = `${newStyle}background-color:${bgColor}; ` +
                        `border-color:${this._customizedBorder}; ` +
                        'transition-delay: 0s; transition-duration: 0.250s;';
             this._dash._background.set_style(newStyle);
