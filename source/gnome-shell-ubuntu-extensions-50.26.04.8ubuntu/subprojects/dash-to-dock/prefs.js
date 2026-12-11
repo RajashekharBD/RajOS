@@ -132,9 +132,6 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
             settings, 'hover-duration', _('Animation Duration (ms)'),
             50, 500, 10
         ));
-        animGroup.add(this._createSwitchRow(
-            settings, 'animate-show-apps', _('Application Launch Animation')
-        ));
 
         // 4. Behavior
         const behaviorGroup = new Adw.PreferencesGroup({
@@ -181,7 +178,7 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
                 'dock-position', 'floating-margin', 'dash-max-icon-size',
                 'icon-padding', 'icon-spacing', 'extend-height',
                 'hover-animation-enabled', 'hover-scale', 'hover-lift',
-                'hover-duration', 'animate-show-apps', 'intellihide',
+                'hover-duration', 'intellihide',
                 'show-running', 'show-trash', 'show-mounts', 'show-show-apps-button',
             ];
             for (const key of keys)
