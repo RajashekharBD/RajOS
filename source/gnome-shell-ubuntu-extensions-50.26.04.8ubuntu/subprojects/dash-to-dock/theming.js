@@ -239,6 +239,8 @@ export class ThemeManager {
     updateCustomTheme() {
         if (this._destroyed)
             throw new Error(`Impossible to update a destroyed ${this.constructor.name}`);
+        if (!this._actor?.mapped || !this._dash?._background?.get_stage())
+            return;
         this._updateCustomStyleClasses();
         this._updateDashOpacity();
         this._updateDashColor();
@@ -295,12 +297,14 @@ export class ThemeManager {
         if (!settings.showShadow)
             newStyle = `${newStyle}box-shadow: none; `;
 
-        this._container.remove_style_class_name('rajos-light');
-        this._container.remove_style_class_name('rajos-dark');
-        if (settings.themeMode === 'light')
-            this._container.add_style_class_name('rajos-light');
-        else if (settings.themeMode === 'dark')
-            this._container.add_style_class_name('rajos-dark');
+        this._actor.remove_style_class_name('rajos-light');
+        this._actor.remove_style_class_name('rajos-dark');
+        if (!settings.customBackgroundColor) {
+            if (settings.themeMode === 'light')
+                this._actor.add_style_class_name('rajos-light');
+            else if (settings.themeMode === 'dark')
+                this._actor.add_style_class_name('rajos-dark');
+        }
 
         if (this._dash._box)
             this._dash._box.set_style(`spacing: ${spacing}px;`);
