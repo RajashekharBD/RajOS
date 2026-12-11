@@ -8,6 +8,7 @@
     "50"
 ],
 "uuid": "ubuntu-dock@ubuntu.com",
+"settings-schema": "org.gnome.shell.extensions.dash-to-dock",
 "name": "Ubuntu Dock",
 "description": "A dock for the Gnome Shell, default Ubuntu experience. This extension is a modified version of Dash To Dock with different defaults. Dash To Dock can be installed to replace it and give more (but unsupported) configuration options.",
 "original-author": "micxgx@gmail.com",

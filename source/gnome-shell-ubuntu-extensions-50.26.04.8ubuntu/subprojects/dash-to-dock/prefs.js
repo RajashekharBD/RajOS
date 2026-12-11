@@ -10,7 +10,7 @@ import {
 
 export default class RajOSDockPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
-        const settings = this.getSettings();
+        const settings = this.getSettings('org.gnome.shell.extensions.dash-to-dock');
         window.set_default_size(640, 720);
 
         const page = new Adw.PreferencesPage({
