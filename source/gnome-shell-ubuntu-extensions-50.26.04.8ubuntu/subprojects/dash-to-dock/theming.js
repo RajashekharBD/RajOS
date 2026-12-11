@@ -290,6 +290,17 @@ export class ThemeManager {
         if (radius !== null)
             newStyle = `${newStyle}border-radius: ${radius}px; `;
         newStyle = `${newStyle}padding: ${padding}px; `;
+        if (!settings.showBorder)
+            newStyle = `${newStyle}border: none; `;
+        if (!settings.showShadow)
+            newStyle = `${newStyle}box-shadow: none; `;
+
+        this._container.remove_style_class_name('rajos-light');
+        this._container.remove_style_class_name('rajos-dark');
+        if (settings.themeMode === 'light')
+            this._container.add_style_class_name('rajos-light');
+        else if (settings.themeMode === 'dark')
+            this._container.add_style_class_name('rajos-dark');
 
         if (this._dash._box)
             this._dash._box.set_style(`spacing: ${spacing}px;`);
@@ -328,7 +339,10 @@ export class ThemeManager {
             'force-straight-corner',
             'border-radius',
             'icon-padding',
-            'icon-spacing'];
+            'icon-spacing',
+            'show-border',
+            'show-shadow',
+            'theme-mode'];
 
         this._signalsHandler.addWithLabel(Labels.THEME_CHANGED, ...keys.map(key => [
             Docking.DockManager.settings,

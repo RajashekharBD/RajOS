@@ -213,13 +213,20 @@ export const DockAbstractAppIcon = GObject.registerClass({
             if (!iconBin)
                 return;
 
+            const dockSettings = Docking.DockManager.settings;
             iconBin.set_pivot_point(0.5, 0.5);
             iconBin.remove_all_transitions();
 
-            const targetScale = this.hover ? 1.15 : 1.0;
-            const targetY = this.hover ? -5 : 0;
+            const animEnabled = (dockSettings.hoverAnimationEnabled ?? true) &&
+                St.Settings.get().enable_animations;
+            const hoverScale = dockSettings.hoverScale ?? 1.15;
+            const hoverLift = dockSettings.hoverLift ?? 5;
+            const hoverDuration = dockSettings.hoverDuration ?? 150;
 
-            if (!St.Settings.get().enable_animations) {
+            const targetScale = this.hover ? hoverScale : 1.0;
+            const targetY = this.hover ? -hoverLift : 0;
+
+            if (!animEnabled) {
                 iconBin.set_scale(targetScale, targetScale);
                 iconBin.translation_y = targetY;
                 return;
@@ -229,7 +236,7 @@ export const DockAbstractAppIcon = GObject.registerClass({
                 scale_x: targetScale,
                 scale_y: targetScale,
                 translation_y: targetY,
-                duration: this.hover ? 150 : 180,
+                duration: this.hover ? hoverDuration : Math.round(hoverDuration * 1.2),
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
             });
         });

@@ -526,7 +526,7 @@ $dock_style_modes: [null, shrink, extended, extended-shrink];
 
     #dash .dash-background {
         border-radius: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: none;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         margin: 0;
     }

@@ -660,5 +660,40 @@
       <summary>Icon spacing</summary>
       <description>Spacing in pixels between application icons in the dock.</description>
     </key>
+    <key type="b" name="show-border">
+      <default>false</default>
+      <summary>Show dock border</summary>
+      <description>Show a subtle outer border around the floating dock.</description>
+    </key>
+    <key type="b" name="show-shadow">
+      <default>true</default>
+      <summary>Show dock shadow</summary>
+      <description>Show an elevation shadow behind the floating dock.</description>
+    </key>
+    <key type="s" name="theme-mode">
+      <default>'auto'</default>
+      <summary>Dock theme mode</summary>
+      <description>Theme mode for the dock: auto, light, or dark.</description>
+    </key>
+    <key type="b" name="hover-animation-enabled">
+      <default>true</default>
+      <summary>Enable hover animations</summary>
+      <description>Animate dock icons when hovered.</description>
+    </key>
+    <key type="d" name="hover-scale">
+      <default>1.15</default>
+      <summary>Hover icon scale</summary>
+      <description>Scale factor for hovered dock icons.</description>
+    </key>
+    <key type="i" name="hover-lift">
+      <default>5</default>
+      <summary>Hover lift distance</summary>
+      <description>Upward lift distance in pixels for hovered dock icons.</description>
+    </key>
+    <key type="i" name="hover-duration">
+      <default>150</default>
+      <summary>Hover animation duration</summary>
+      <description>Duration in milliseconds for the hover animation.</description>
+    </key>
   </schema>
 </schemalist>
