@@ -189,7 +189,8 @@ export class ThemeManager {
                 return;
             }
 
-            if (settings.transparencyMode === TransparencyMode.FIXED) {
+            if (settings.transparencyMode === TransparencyMode.FIXED ||
+                settings.transparencyMode === TransparencyMode.DEFAULT) {
                 newAlpha = settings.backgroundOpacity;
                 this._customizedBackground =
                     `rgba(${color.red}, ${color.green}, ${color.blue}, ${newAlpha})`;
