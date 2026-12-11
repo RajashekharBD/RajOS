@@ -1,0 +1,6 @@
+[wrap-git]
+directory = tiling-assistant
+url = https://github.com/ubuntu/Tiling-Assistant.git
+revision = 3a5ebda4a66bedf30366254cbe90df0a5a0b1374
+depth = 1
+patch_directory = tiling-assistant

@@ -1,0 +1,29 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Marco Trevisan
+# This file is distributed under the same license as the WebSearchProviderShellExtension package.
+# Marco Trevisan <marco@ubuntu.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WebSearchProviderShellExtension\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-17 02:58+0100\n"
+"PO-Revision-Date: 2026-02-18 16:09+0000\n"
+"Last-Translator: Marco Trevisan <mail@3v1n0.net>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/gnome-shell-web-"
+"search-provider-extension/gnome-shell-web-search-provider/it/>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.16.1-dev\n"
+
+#: web-search-provider@ubuntu.com/webSearcherSearchProvider.js:74
+msgid "Search online"
+msgstr "Ricerca online"
+
+#: web-search-provider@ubuntu.com/webSearcherSearchProvider.js:75
+#, javascript-format
+msgid "Search \"%s\" on the web"
+msgstr "Ricerca \"%s\" sul web"

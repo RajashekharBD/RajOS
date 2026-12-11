@@ -1,0 +1,49 @@
+# Staging and build outputs
+staging/
+build/
+builddir/
+_build/
+*.o
+*.so
+*.a
+*.la
+*.lo
+
+# Debian packaging artifacts
+*.deb
+*.ddeb
+*.udeb
+*.changes
+*.buildinfo
+*.upload
+
+# Source archives and disk images
+source/*.tar.xz
+source/*.tar.gz
+source/*.tar.bz2
+source/*.dsc
+*.iso
+*.img
+*.qcow2
+
+# Compiled schemas and caches
+gschemas.compiled
+*.pyc
+__pycache__/
+.eslintcache
+.cache/
+
+# Credentials and environment secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# OS / Editor files
+.DS_Store
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
