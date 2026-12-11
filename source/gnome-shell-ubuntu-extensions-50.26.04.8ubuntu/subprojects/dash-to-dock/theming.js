@@ -280,7 +280,19 @@ export class ThemeManager {
                 borderColor.to_string()};`;
         }
 
+        const radius = !settings.forceStraightCorner && !settings.dockExtended
+            ? Math.max(0, settings.borderRadius ?? 18)
+            : null;
+        const padding = Math.max(0, settings.iconPadding ?? 6);
+        const spacing = Math.max(0, settings.iconSpacing ?? 8);
+
         newStyle = borderMissingStyle;
+        if (radius !== null)
+            newStyle = `${newStyle}border-radius: ${radius}px; `;
+        newStyle = `${newStyle}padding: ${padding}px; `;
+
+        if (this._dash._box)
+            this._dash._box.set_style(`spacing: ${spacing}px;`);
 
         if (newStyle) {
             // I do call set_style possibly twice so that only the background gets the transition.
@@ -313,7 +325,10 @@ export class ThemeManager {
             'custom-theme-shrink',
             'custom-theme-running-dots',
             'extend-height',
-            'force-straight-corner'];
+            'force-straight-corner',
+            'border-radius',
+            'icon-padding',
+            'icon-spacing'];
 
         this._signalsHandler.addWithLabel(Labels.THEME_CHANGED, ...keys.map(key => [
             Docking.DockManager.settings,

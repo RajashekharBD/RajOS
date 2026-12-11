@@ -512,3 +512,33 @@ $dock_style_modes: [null, shrink, extended, extended-shrink];
         background-size: contain;
     }
 }
+
+/* RajOS Floating Taskbar */
+#dashtodockContainer.floating {
+    #dashtodockDashContainer,
+    #dash {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #dash .dash-background {
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        margin: 0;
+    }
+
+    .app-well-app .overview-icon,
+    .show-apps .overview-icon {
+        border-radius: 12px;
+    }
+
+    .app-running-dot {
+        width: 6px;
+        height: 3px;
+        border-radius: 2px;
+    }
+}
