@@ -2164,8 +2164,13 @@ export class DockManager {
                 if (this._settings.get_boolean('enable-rajos-launcher')) {
                     if (button.checked) {
                         button.checked = false;
-                        this._rajosLauncher ??= new RajOSLauncher(this._settings);
-                        this._rajosLauncher.toggle(dock.monitorIndex, dock._position, dock._staticBox);
+                        try {
+                            this._rajosLauncher ??= new RajOSLauncher(this._settings);
+                            this._rajosLauncher.toggle(dock.monitorIndex, dock._position, dock._staticBox);
+                        } catch (e) {
+                            logError(e, 'RajOSLauncher activation failed; falling back to overview');
+                            this._onShowAppsButtonToggled(button);
+                        }
                     }
                     return;
                 }
