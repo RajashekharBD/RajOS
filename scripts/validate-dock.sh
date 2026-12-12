@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC_DIR="/home/rajashekhar/MyOS/source/gnome-shell-ubuntu-extensions-50.26.04.8ubuntu/subprojects/dash-to-dock"
+SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/source/gnome-shell-ubuntu-extensions-50.26.04.8ubuntu/subprojects/dash-to-dock"
 
-echo "[RajOS] Validating GSettings schema..."
+echo "[GeniusROS] Validating GSettings schema..."
 glib-compile-schemas --strict --dry-run "$SRC_DIR/schemas"
 
-echo "[RajOS] Checking metadata.json settings-schema..."
+echo "[GeniusROS] Checking metadata.json settings-schema..."
 jq -e '."settings-schema" == "org.gnome.shell.extensions.dash-to-dock"' "$SRC_DIR/metadata.json" >/dev/null
 
-echo "[RajOS] Auditing prefs.js GSettings keys against schema..."
+echo "[GeniusROS] Auditing prefs.js GSettings keys against schema..."
 python3 - "$SRC_DIR/prefs.js" "$SRC_DIR/schemas/org.gnome.shell.extensions.dash-to-dock.gschema.xml" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 
@@ -27,5 +27,5 @@ missing = sorted(c for c in (candidates - ignore) if "-" in c and c not in schem
 if missing:
     print("ERROR: Missing GSettings keys in prefs.js:", missing, file=sys.stderr)
     sys.exit(1)
-print("[RajOS] All prefs.js GSettings keys verified.")
+print("[GeniusROS] All prefs.js GSettings keys verified.")
 PY

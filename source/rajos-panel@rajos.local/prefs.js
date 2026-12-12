@@ -14,7 +14,7 @@ export default class RajOSPanelPreferences extends ExtensionPreferences {
         window.set_default_size(580, 660);
 
         const page = new Adw.PreferencesPage({
-            title: _('RajOS Panel'),
+            title: _('GeniusROS Panel'),
             icon_name: 'preferences-desktop-display-symbolic',
         });
         window.add(page);

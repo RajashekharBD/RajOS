@@ -1,5 +1,8 @@
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import St from 'gi://St';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -7,12 +10,28 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 export default class RajOSPanelExtension extends Extension {
     enable() {
         this._settings = this.getSettings('org.gnome.shell.extensions.rajos-panel');
-        this._origPanelStyle = Main.panel.get_style();
-        this._origPanelBoxStyle = Main.layoutManager.panelBox.get_style();
-        this._origHeight = Main.panel.height;
         this._origVisible = Main.layoutManager.panelBox.visible;
+        this._stylesheetPath = GLib.build_filenamev([
+            GLib.get_tmp_dir(),
+            `geniusros-panel-${GLib.get_user_name()}.css`,
+        ]);
+        this._stylesheetFile = Gio.File.new_for_path(this._stylesheetPath);
+        this._loadedTheme = null;
+        this._applying = false;
+
+        Main.layoutManager.panelBox.add_style_class_name('geniusros-panel-box');
+        Main.panel.add_style_class_name('geniusros-panel');
 
         this._changedId = this._settings.connect('changed', () => this._apply());
+        this._themeChangedId = St.ThemeContext.get_for_stage(global.stage).connect(
+            'changed', () => {
+                if (this._applying)
+                    return;
+                const currentTheme = St.ThemeContext.get_for_stage(global.stage).get_theme();
+                if (currentTheme && currentTheme !== this._loadedTheme)
+                    this._apply();
+            });
+
         this._apply();
     }
 
@@ -24,7 +43,32 @@ export default class RajOSPanelExtension extends Extension {
         return [color.red, color.green, color.blue];
     }
 
+    _unloadStylesheet() {
+        if (this._loadedTheme && this._stylesheetFile) {
+            try {
+                this._loadedTheme.unload_stylesheet(this._stylesheetFile);
+            } catch (_e) {
+                // Theme may already be disposed during shell teardown
+            }
+            this._loadedTheme = null;
+        this._applying = false;
+        }
+    }
+
     _apply() {
+        if (!this._settings || this._applying)
+            return;
+
+        this._applying = true;
+        try {
+            this._applyInternal();
+        } finally {
+            this._applying = false;
+        }
+    }
+
+    _applyInternal() {
+
         const visible = this._settings.get_boolean('panel-visible');
         Main.layoutManager.panelBox.visible = visible;
         Main.panel.visible = visible;
@@ -54,17 +98,33 @@ export default class RajOSPanelExtension extends Extension {
             ? `${borderWidth}px solid ${borderColor}`
             : 'none';
 
-        const paddingCss = margin > 0 ? `padding: ${margin}px ${margin}px 0px ${margin}px; ` : '';
-        Main.layoutManager.panelBox.set_style(
-            `${paddingCss}background-color: transparent; border: none; box-shadow: none;`
-        );
+        const css = `
+#panelBox.geniusros-panel-box {
+    padding: ${margin}px ${margin}px 0px ${margin}px !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
 
-        Main.panel.set_height(height);
-        Main.panel.set_style(
-            `background-color: ${bgCss}; ` +
-            `border-radius: ${radius}px; ` +
-            `border: ${borderCss};`
-        );
+#panel.geniusros-panel,
+#panel.geniusros-panel:overview,
+#panel.geniusros-panel.solid {
+    height: ${height}px !important;
+    background-color: ${bgCss} !important;
+    border-radius: ${radius}px !important;
+    border: ${borderCss} !important;
+    box-shadow: none !important;
+}
+`;
+
+        this._unloadStylesheet();
+        GLib.file_set_contents(this._stylesheetPath, css);
+
+        const theme = St.ThemeContext.get_for_stage(global.stage).get_theme();
+        if (theme) {
+            theme.load_stylesheet(this._stylesheetFile);
+            this._loadedTheme = theme;
+        }
     }
 
     disable() {
@@ -72,11 +132,26 @@ export default class RajOSPanelExtension extends Extension {
             this._settings.disconnect(this._changedId);
             this._changedId = 0;
         }
+        if (this._themeChangedId) {
+            St.ThemeContext.get_for_stage(global.stage).disconnect(this._themeChangedId);
+            this._themeChangedId = 0;
+        }
+
+        this._unloadStylesheet();
+        if (this._stylesheetPath) {
+            try {
+                GLib.unlink(this._stylesheetPath);
+            } catch (_e) {
+                // Ignore if already removed
+            }
+            this._stylesheetPath = null;
+        }
+
+        Main.layoutManager.panelBox.remove_style_class_name('geniusros-panel-box');
+        Main.panel.remove_style_class_name('geniusros-panel');
         Main.layoutManager.panelBox.visible = this._origVisible ?? true;
         Main.panel.visible = this._origVisible ?? true;
-        Main.layoutManager.panelBox.set_style(this._origPanelBoxStyle ?? null);
-        Main.panel.set_style(this._origPanelStyle ?? null);
-        Main.panel.set_height(this._origHeight ?? -1);
+        this._stylesheetFile = null;
         this._settings = null;
     }
 }

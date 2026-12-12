@@ -14,7 +14,7 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
         window.set_default_size(640, 720);
 
         const page = new Adw.PreferencesPage({
-            title: _('RajOS Dock'),
+            title: _('GeniusROS Dock'),
             icon_name: 'preferences-desktop-display-symbolic',
         });
         window.add(page);

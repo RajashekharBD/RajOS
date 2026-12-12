@@ -1,6 +1,6 @@
-# RajOS
+# GeniusROS
 
-**RajOS** is a custom Linux desktop operating system based on **Ubuntu 26.04 LTS**, featuring a modernized **GNOME Shell 50.1** desktop environment and **Linux kernel 7.0**.
+**GeniusROS** is a custom Linux desktop operating system based on **Ubuntu 26.04 LTS**, featuring a modernized **GNOME Shell 50.1** desktop environment and **Linux kernel 7.0**.
 
 ## Objectives
 
@@ -15,7 +15,7 @@
 ## Repository Structure
 
 ```text
-RajOS/
+GeniusROS/
 ├── README.md
 ├── ROADMAP.md
 ├── .gitignore
@@ -23,7 +23,7 @@ RajOS/
     ├── gnome-shell-50.1/                          # Upstream GNOME Shell 50.1 (Ubuntu 26.04)
     └── gnome-shell-ubuntu-extensions-50.26.04.8ubuntu/
         └── subprojects/
-            └── dash-to-dock/                      # Nested Git repo for RajOS Floating Taskbar
+            └── dash-to-dock/                      # GeniusROS Floating Taskbar
 ```
 
 ## Branching Strategy

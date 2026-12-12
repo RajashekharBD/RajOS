@@ -1,4 +1,4 @@
-# RajOS Development Roadmap
+# GeniusROS Development Roadmap
 
 ## Phase 1: Custom Floating Taskbar (`dash-to-dock`)
 - [x] Establish Git baseline (`f3b7568`)
