@@ -27,8 +27,6 @@ import {
     AnimationUtils,
 } from './dependencies/shell/misc.js';
 
-import {RajOSLauncher} from './launcher.js';
-
 import {
     AppIconsDecorator,
     AppSpread,
@@ -2160,22 +2158,7 @@ export class DockManager {
 
         // connect app icon into the view selector
         dock.dash.showAppsButton.connectObject('notify::checked',
-            button => {
-                if (this._settings.get_boolean('enable-rajos-launcher')) {
-                    if (button.checked) {
-                        button.checked = false;
-                        try {
-                            this._rajosLauncher ??= new RajOSLauncher(this._settings);
-                            this._rajosLauncher.toggle(dock.monitorIndex, dock._position, dock._staticBox);
-                        } catch (e) {
-                            logError(e, 'RajOSLauncher activation failed; falling back to overview');
-                            this._onShowAppsButtonToggled(button);
-                        }
-                    }
-                    return;
-                }
-                this._onShowAppsButtonToggled(button);
-            }, dock);
+            button => this._onShowAppsButtonToggled(button), dock);
 
         const id = dock.connect('destroy', () => {
             dock.disconnect(id);

@@ -695,30 +695,5 @@
       <summary>Hover animation duration</summary>
       <description>Duration in milliseconds for the hover animation.</description>
     </key>
-    <key type="b" name="enable-rajos-launcher">
-      <default>true</default>
-      <summary>Enable RajOS floating launcher</summary>
-      <description>Replace the default Show Applications overview with the RajOS floating Start menu.</description>
-    </key>
-    <key type="i" name="launcher-width">
-      <default>620</default>
-      <summary>Launcher width</summary>
-      <description>Width in pixels of the RajOS floating launcher.</description>
-    </key>
-    <key type="i" name="launcher-height">
-      <default>540</default>
-      <summary>Launcher height</summary>
-      <description>Height in pixels of the RajOS floating launcher.</description>
-    </key>
-    <key type="d" name="launcher-opacity">
-      <default>0.92</default>
-      <summary>Launcher background opacity</summary>
-      <description>Background opacity of the RajOS floating launcher.</description>
-    </key>
-    <key type="i" name="launcher-radius">
-      <default>20</default>
-      <summary>Launcher corner radius</summary>
-      <description>Corner radius in pixels of the RajOS floating launcher.</description>
-    </key>
   </schema>
 </schemalist>

@@ -1,6 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+ROOT="$HOME/MyOS"
+
+export XDG_DATA_HOME="$ROOT/staging/xdg_data"
+export XDG_CONFIG_HOME="$ROOT/staging/xdg_config"
+export XDG_CURRENT_DESKTOP=GNOME
+export GNOME_SHELL_SESSION_MODE=user
+export GSETTINGS_BACKEND=keyfile
+
+mkdir -p "$XDG_CONFIG_HOME"
+
+echo "[RajOS] Launching isolated test desktop..."
+
+dbus-run-session -- bash -c '
+gsettings set org.gnome.shell enabled-extensions "[\"rajos-dock@rajos.local\"]"
+gsettings set org.gnome.shell disabled-extensions "[\"ubuntu-dock@ubuntu.com\"]"
+gsettings set org.gnome.shell disable-user-extensions false
+
+exec gnome-shell --devkit --wayland --mode=user
+' 2>&1 | tee "$ROOT/staging/test-dock.log"#!/usr/bin/env bash
+set -euo pipefail
+
 ROOT_DIR="/home/rajashekhar/MyOS"
 STAGE_DIR="$ROOT_DIR/staging/rajos-dock@rajos.local"
 XDG_DATA_HOME="$ROOT_DIR/staging/xdg_data"

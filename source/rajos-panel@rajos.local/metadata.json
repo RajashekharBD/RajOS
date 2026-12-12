@@ -1,0 +1,10 @@
+{
+  "uuid": "rajos-panel@rajos.local",
+  "name": "RajOS Panel",
+  "description": "Lightweight native top panel customization for RajOS (GNOME Shell 50.1).",
+  "settings-schema": "org.gnome.shell.extensions.rajos-panel",
+  "shell-version": [
+    "50"
+  ],
+  "version": 1
+}

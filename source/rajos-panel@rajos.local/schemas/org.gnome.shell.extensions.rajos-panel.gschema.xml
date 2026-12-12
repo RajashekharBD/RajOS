@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.rajos-panel" path="/org/gnome/shell/extensions/rajos-panel/">
+    <key type="b" name="panel-visible">
+      <default>true</default>
+      <summary>Panel visibility</summary>
+    </key>
+    <key type="i" name="panel-height">
+      <default>32</default>
+      <summary>Panel height in pixels</summary>
+    </key>
+    <key type="b" name="custom-background-color">
+      <default>false</default>
+      <summary>Use custom background color</summary>
+    </key>
+    <key type="s" name="background-color">
+      <default>'rgb(24, 26, 32)'</default>
+      <summary>Custom background color</summary>
+    </key>
+    <key type="d" name="background-opacity">
+      <default>0.85</default>
+      <summary>Background opacity (0.0 to 1.0)</summary>
+    </key>
+    <key type="b" name="floating-mode">
+      <default>true</default>
+      <summary>Floating panel mode</summary>
+    </key>
+    <key type="i" name="floating-margin">
+      <default>8</default>
+      <summary>Floating margin in pixels</summary>
+    </key>
+    <key type="i" name="border-radius">
+      <default>16</default>
+      <summary>Corner radius in pixels</summary>
+    </key>
+    <key type="b" name="show-border">
+      <default>false</default>
+      <summary>Show outer border</summary>
+    </key>
+    <key type="i" name="border-width">
+      <default>1</default>
+      <summary>Border width in pixels</summary>
+    </key>
+    <key type="s" name="border-color">
+      <default>'rgba(255, 255, 255, 0.16)'</default>
+      <summary>Border color</summary>
+    </key>
+  </schema>
+</schemalist>

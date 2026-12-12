@@ -141,7 +141,36 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
         page.add(behaviorGroup);
 
         behaviorGroup.add(this._createSwitchRow(
+            settings, 'dock-fixed', _('Always Visible')
+        ));
+        behaviorGroup.add(this._createSwitchRow(
             settings, 'intellihide', _('Intelligent Auto-Hide')
+        ));
+        behaviorGroup.add(this._createComboRow(
+            settings, 'intellihide-mode', _('Intelligent Hide Mode'),
+            [_('Focus Application Windows'), _('All Windows'), _('Maximized Windows')],
+            ['FOCUS_APPLICATION_WINDOWS', 'ALL_WINDOWS', 'MAXIMIZED_WINDOWS']
+        ));
+        behaviorGroup.add(this._createSwitchRow(
+            settings, 'autohide', _('Screen-Edge Auto-Hide')
+        ));
+        behaviorGroup.add(this._createSwitchRow(
+            settings, 'autohide-in-fullscreen', _('Hide in Fullscreen')
+        ));
+        behaviorGroup.add(this._createDoubleSpinRow(
+            settings, 'show-delay', _('Show Delay (s)'), 0.0, 2.0, 0.05, 2
+        ));
+        behaviorGroup.add(this._createDoubleSpinRow(
+            settings, 'hide-delay', _('Hide Delay (s)'), 0.0, 2.0, 0.05, 2
+        ));
+        behaviorGroup.add(this._createDoubleSpinRow(
+            settings, 'animation-time', _('Dock Slide Duration (s)'), 0.05, 1.0, 0.05, 2
+        ));
+        behaviorGroup.add(this._createSwitchRow(
+            settings, 'require-pressure-to-show', _('Require Edge Pressure')
+        ));
+        behaviorGroup.add(this._createDoubleSpinRow(
+            settings, 'pressure-threshold', _('Pressure Threshold'), 10.0, 500.0, 10.0, 0
         ));
         behaviorGroup.add(this._createSwitchRow(
             settings, 'show-running', _('Show Running Applications')
@@ -156,34 +185,7 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
             settings, 'show-show-apps-button', _('Show Application Launcher')
         ));
 
-        // 5. Launcher
-        const launcherGroup = new Adw.PreferencesGroup({
-            title: _('Launcher'),
-            description: _('Customize the RajOS floating application launcher'),
-        });
-        page.add(launcherGroup);
-
-        launcherGroup.add(this._createSwitchRow(
-            settings, 'enable-rajos-launcher', _('Enable RajOS Floating Launcher')
-        ));
-        launcherGroup.add(this._createIntSpinRow(
-            settings, 'launcher-width', _('Launcher Width (px)'),
-            420, 900, 10
-        ));
-        launcherGroup.add(this._createIntSpinRow(
-            settings, 'launcher-height', _('Launcher Height (px)'),
-            360, 800, 10
-        ));
-        launcherGroup.add(this._createDoubleSpinRow(
-            settings, 'launcher-opacity', _('Launcher Opacity'),
-            0.2, 1.0, 0.05, 2
-        ));
-        launcherGroup.add(this._createIntSpinRow(
-            settings, 'launcher-radius', _('Launcher Corner Radius (px)'),
-            0, 36, 1
-        ));
-
-        // 6. Reset
+        // 5. Reset
         const resetGroup = new Adw.PreferencesGroup({
             title: _('Reset'),
         });
@@ -205,10 +207,10 @@ export default class RajOSDockPreferences extends ExtensionPreferences {
                 'dock-position', 'floating-margin', 'dash-max-icon-size',
                 'icon-padding', 'icon-spacing', 'extend-height',
                 'hover-animation-enabled', 'hover-scale', 'hover-lift',
-                'hover-duration', 'intellihide',
+                'hover-duration', 'dock-fixed', 'intellihide', 'intellihide-mode',
+                'autohide', 'autohide-in-fullscreen', 'show-delay', 'hide-delay',
+                'animation-time', 'require-pressure-to-show', 'pressure-threshold',
                 'show-running', 'show-trash', 'show-mounts', 'show-show-apps-button',
-                'enable-rajos-launcher', 'launcher-width', 'launcher-height',
-                'launcher-opacity', 'launcher-radius',
             ];
             for (const key of keys)
                 settings.reset(key);
