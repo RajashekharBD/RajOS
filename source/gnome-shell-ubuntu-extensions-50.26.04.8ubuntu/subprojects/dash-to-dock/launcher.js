@@ -68,8 +68,7 @@ export class RajOSLauncher {
             return Clutter.EVENT_PROPAGATE;
         });
 
-        Main.layoutManager.addChrome(this.actor, {affectsInputRegion: true});
-        this._applyStyle();
+        Main.layoutManager.addTopChrome(this.actor);
     }
 
     _applyStyle() {
