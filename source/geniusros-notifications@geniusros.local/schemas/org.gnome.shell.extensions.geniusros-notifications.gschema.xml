@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.geniusros-notifications" path="/org/gnome/shell/extensions/geniusros-notifications/">
+    <key type="b" name="enable-customization">
+      <default>true</default>
+      <summary>Enable Notification Center customization</summary>
+    </key>
+    <!-- Appearance -->
+    <key type="s" name="background-color">
+      <default>'rgb(28, 30, 38)'</default>
+      <summary>Background color</summary>
+    </key>
+    <key type="d" name="background-opacity">
+      <default>0.92</default>
+      <summary>Background opacity (0.0 to 1.0)</summary>
+    </key>
+    <key type="i" name="border-radius">
+      <default>20</default>
+      <summary>Popup corner radius in pixels</summary>
+    </key>
+    <key type="b" name="show-border">
+      <default>false</default>
+      <summary>Show outer border</summary>
+    </key>
+    <key type="i" name="border-width">
+      <default>1</default>
+      <summary>Border width in pixels</summary>
+    </key>
+    <key type="s" name="border-color">
+      <default>'rgba(255, 255, 255, 0.14)'</default>
+      <summary>Border color</summary>
+    </key>
+    <key type="i" name="popup-width">
+      <default>720</default>
+      <summary>Popup width in pixels</summary>
+    </key>
+    <key type="i" name="popup-padding">
+      <default>14</default>
+      <summary>Inner padding in pixels</summary>
+    </key>
+    <key type="i" name="popup-spacing">
+      <default>10</default>
+      <summary>Inner spacing in pixels</summary>
+    </key>
+    <key type="b" name="show-shadow">
+      <default>true</default>
+      <summary>Show popup elevation shadow</summary>
+    </key>
+    <!-- Notification Cards -->
+    <key type="i" name="card-radius">
+      <default>14</default>
+      <summary>Notification card corner radius in pixels</summary>
+    </key>
+    <key type="s" name="card-background-color">
+      <default>'rgb(42, 45, 56)'</default>
+      <summary>Notification card background color</summary>
+    </key>
+    <key type="d" name="card-background-opacity">
+      <default>0.85</default>
+      <summary>Notification card opacity (0.0 to 1.0)</summary>
+    </key>
+    <key type="i" name="card-spacing">
+      <default>8</default>
+      <summary>Spacing between notification cards in pixels</summary>
+    </key>
+    <key type="s" name="card-hover-color">
+      <default>'rgba(255, 255, 255, 0.14)'</default>
+      <summary>Card hover background color</summary>
+    </key>
+    <key type="s" name="card-active-color">
+      <default>'rgba(255, 255, 255, 0.20)'</default>
+      <summary>Card pressed background color</summary>
+    </key>
+    <key type="i" name="card-icon-size">
+      <default>24</default>
+      <summary>Notification icon size in pixels</summary>
+    </key>
+    <!-- Calendar -->
+    <key type="s" name="calendar-background-color">
+      <default>'rgba(255, 255, 255, 0.06)'</default>
+      <summary>Calendar background color</summary>
+    </key>
+    <key type="s" name="accent-color">
+      <default>'rgb(53, 132, 228)'</default>
+      <summary>Accent color for selected date, today highlight, and controls</summary>
+    </key>
+    <key type="i" name="calendar-radius">
+      <default>14</default>
+      <summary>Calendar corner radius in pixels</summary>
+    </key>
+    <key type="i" name="calendar-spacing">
+      <default>4</default>
+      <summary>Calendar spacing in pixels</summary>
+    </key>
+    <!-- Media Controls -->
+    <key type="i" name="media-artwork-radius">
+      <default>10</default>
+      <summary>Album artwork corner radius in pixels</summary>
+    </key>
+    <!-- Notification Banners -->
+    <key type="s" name="banner-background-color">
+      <default>'rgb(34, 37, 46)'</default>
+      <summary>Notification banner background color</summary>
+    </key>
+    <key type="d" name="banner-background-opacity">
+      <default>0.95</default>
+      <summary>Notification banner background opacity</summary>
+    </key>
+    <key type="i" name="banner-radius">
+      <default>16</default>
+      <summary>Notification banner corner radius in pixels</summary>
+    </key>
+    <key type="b" name="banner-show-border">
+      <default>false</default>
+      <summary>Show notification banner border</summary>
+    </key>
+    <key type="i" name="banner-border-width">
+      <default>1</default>
+      <summary>Notification banner border width in pixels</summary>
+    </key>
+    <key type="s" name="banner-border-color">
+      <default>'rgba(255, 255, 255, 0.16)'</default>
+      <summary>Notification banner border color</summary>
+    </key>
+    <key type="i" name="banner-width">
+      <default>400</default>
+      <summary>Notification banner width in pixels</summary>
+    </key>
+    <key type="i" name="banner-padding">
+      <default>12</default>
+      <summary>Notification banner padding in pixels</summary>
+    </key>
+    <key type="b" name="banner-show-shadow">
+      <default>true</default>
+      <summary>Show notification banner shadow</summary>
+    </key>
+    <key type="s" name="banner-title-color">
+      <default>'rgb(255, 255, 255)'</default>
+      <summary>Notification banner title text color</summary>
+    </key>
+    <key type="s" name="banner-body-color">
+      <default>'rgba(255, 255, 255, 0.85)'</default>
+      <summary>Notification banner message text color</summary>
+    </key>
+    <key type="s" name="banner-close-bg-color">
+      <default>'rgba(255, 255, 255, 0.12)'</default>
+      <summary>Notification banner close button background color</summary>
+    </key>
+  </schema>
+</schemalist>

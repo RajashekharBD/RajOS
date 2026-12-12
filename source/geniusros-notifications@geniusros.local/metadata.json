@@ -1,0 +1,10 @@
+{
+  "uuid": "geniusros-notifications@geniusros.local",
+  "name": "GeniusROS Notification Center",
+  "description": "Customizable native Notification Center, Calendar, and Media Controls for GeniusROS (GNOME Shell 50.1).",
+  "settings-schema": "org.gnome.shell.extensions.geniusros-notifications",
+  "shell-version": [
+    "50"
+  ],
+  "version": 1
+}
