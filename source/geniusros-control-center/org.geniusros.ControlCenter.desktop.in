@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=GeniusROS Control Center
+Comment=Customize GeniusROS Dock, Top Panel, Quick Settings, and Notifications
+Exec=env GSETTINGS_SCHEMA_DIR=@SCHEMA_DIR@ gjs -m @APP_PATH@
+Icon=geniusros-control-center
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;GTK;
+Keywords=geniusros;dock;panel;quick settings;notifications;theme;

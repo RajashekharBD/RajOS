@@ -31,6 +31,7 @@ if [ "$NO_BUILD" -eq 0 ]; then
   "$ROOT_DIR/scripts/build-panel.sh"
   "$ROOT_DIR/scripts/build-quick-settings.sh"
   "$ROOT_DIR/scripts/build-notifications.sh"
+  "$ROOT_DIR/scripts/build-control-center.sh"
   T_BUILD_END=$(date +%s%3N)
   echo "[GeniusROS] Build phase: $((T_BUILD_END - T_BUILD_START)) ms"
 else
