@@ -128,6 +128,7 @@ export class LauncherAppsGrid {
         this._clearGrid(this._pinnedGrid);
         this._clearGrid(this._allGrid);
 
+        const showPinned = !this._searchQuery && this._currentCategory === 'All';
         const favs = showPinned ? AppFavorites.getAppFavorites().getFavorites() : [];
         const hasPinned = showPinned && favs.length > 0;
         this._pinnedLabel.visible = hasPinned;
