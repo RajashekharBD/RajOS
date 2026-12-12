@@ -1,4 +1,5 @@
 import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -158,16 +159,30 @@ export class RajOSLauncher {
             return;
         }
 
-        this.actor.ease({
-            opacity: 255,
-            translation_y: 0,
-            duration: 160,
-            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-            onComplete: () => this._searchBar.focus(),
+        if (this._openIdleId) {
+            GLib.source_remove(this._openIdleId);
+            this._openIdleId = 0;
+        }
+        this._openIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._openIdleId = 0;
+            if (!this._isOpen)
+                return GLib.SOURCE_REMOVE;
+            this.actor.ease({
+                opacity: 255,
+                translation_y: 0,
+                duration: 160,
+                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+                onComplete: () => this._searchBar.focus(),
+            });
+            return GLib.SOURCE_REMOVE;
         });
     }
 
     close() {
+        if (this._openIdleId) {
+            GLib.source_remove(this._openIdleId);
+            this._openIdleId = 0;
+        }
         if (!this._isOpen)
             return;
         this._isOpen = false;

@@ -139,11 +139,13 @@ export class LauncherAppsGrid {
 
         const filtered = this._getFilteredApps();
         this._allLabel.text = this._searchQuery
-            ? `Search Results (${filtered.length})`
+            ? (filtered.length > 0 ? `Search Results (${filtered.length})` : 'No applications found')
             : this._currentCategory === 'All'
                 ? 'All Applications'
                 : this._currentCategory;
-        this._populateGrid(this._allGrid, filtered, 5);
+        this._allGrid.visible = filtered.length > 0;
+        if (filtered.length > 0)
+            this._populateGrid(this._allGrid, filtered, 5);
     }
 
     _clearGrid(grid) {
