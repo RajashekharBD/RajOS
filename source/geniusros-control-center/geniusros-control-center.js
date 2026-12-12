@@ -219,6 +219,7 @@ class GeniusROSControlCenterApp extends Adw.Application {
             {id: 'appearance', title: 'Appearance', icon: 'preferences-desktop-appearance-symbolic', keywords: 'theme dark light color mode'},
             {id: 'dock', title: 'Dock', icon: 'user-bookmarks-symbolic', keywords: 'taskbar dock margin radius icon hover autohide'},
             {id: 'panel', title: 'Top Panel', icon: 'preferences-desktop-display-symbolic', keywords: 'panel bar height floating border radius'},
+            {id: 'windows', title: 'Window Appearance', icon: 'preferences-desktop-theme-symbolic', keywords: 'window controls traffic light macos nautilus files close minimize maximize'},
             {id: 'qs', title: 'Quick Settings', icon: 'preferences-system-symbolic', keywords: 'quick settings tile slider menu opacity'},
             {id: 'notif', title: 'Notification Center', icon: 'preferences-system-notifications-symbolic', keywords: 'notifications calendar media cards'},
             {id: 'banners', title: 'Notification Banners', icon: 'dialog-information-symbolic', keywords: 'banner toast popup title close'},
@@ -578,6 +579,172 @@ class GeniusROSControlCenterApp extends Adw.Application {
             page.add(g2);
 
             page.add(makeSectionResetGroup(sPanel, PANEL_RESET_KEYS, 'Reset Top Panel Settings'));
+            return page;
+        };
+
+        const buildWindows = () => {
+            const page = new Adw.PreferencesPage({title: 'Window Appearance'});
+            const wmSettings = loadSchema('org.gnome.desktop.wm.preferences');
+
+            let currentStyle = 'traffic';
+            let currentSize = 18;
+            let currentSpacing = 8;
+
+            const writeTheme = () => {
+                try {
+                    const cfg = GLib.get_user_config_dir();
+                    for (const sub of ['gtk-4.0', 'gtk-3.0']) {
+                        const dir = GLib.build_filenamev([cfg, sub]);
+                        GLib.mkdir_with_parents(dir, 0o755);
+                        const css = currentStyle === 'traffic'
+                            ? `windowcontrols { border-spacing: ${currentSpacing}px; }\n` +
+                              `windowcontrols button { min-width: ${currentSize}px; min-height: ${currentSize}px; padding: 0; margin: 0 1px; background: transparent; border: none; box-shadow: none; }\n` +
+                              `windowcontrols button > image { min-width: ${currentSize}px; min-height: ${currentSize}px; padding: 0; margin: 0; border-radius: 999px; color: transparent; -gtk-icon-size: 12px; }\n` +
+                              `windowcontrols:hover button > image { color: rgba(0,0,0,0.65); }\n` +
+                              `windowcontrols button.close > image { background-color: #ff5f57; }\n` +
+                              `windowcontrols button.minimize > image { background-color: #febc2e; }\n` +
+                              `windowcontrols button.maximize > image { background-color: #28c840; }\n` +
+                              `window:backdrop windowcontrols button.close > image, window:backdrop windowcontrols button.minimize > image, window:backdrop windowcontrols button.maximize > image { background-color: alpha(currentColor, 0.22); }\n` +
+                              `window.nautilus-window { border-radius: 14px; }\n` +
+                              `window.nautilus-window .navigation-sidebar row { border-radius: 8px; margin: 1px 6px; }\n` +
+                              `window.nautilus-window .path-bar-box { border-radius: 10px; }\n`
+                            : `windowcontrols { border-spacing: ${currentSpacing}px; }\n`;
+                        GLib.file_set_contents(GLib.build_filenamev([dir, 'gtk.css']), css);
+                    }
+                } catch (_e) {
+                    // Ignore write errors
+                }
+            };
+
+            // Live Preview Card
+            const previewGroup = new Adw.PreferencesGroup({
+                title: 'Live Preview',
+                description: 'Applies to Nautilus and GTK/Libadwaita windows inside the isolated GeniusROS session.',
+            });
+            const previewBar = new Gtk.Box({
+                orientation: Gtk.Orientation.HORIZONTAL,
+                spacing: 8,
+                margin_top: 12,
+                margin_bottom: 12,
+                margin_start: 16,
+                margin_end: 16,
+                css_classes: ['card'],
+            });
+            const dotBox = new Gtk.Box({spacing: currentSpacing, valign: Gtk.Align.CENTER});
+            const makeDot = color => new Gtk.Box({
+                width_request: currentSize,
+                height_request: currentSize,
+                css_classes: ['circular'],
+            });
+            const dots = ['#ff5f57', '#febc2e', '#28c840'].map(c => {
+                const d = makeDot(c);
+                const p = new Gtk.CssProvider();
+                p.load_from_string(`box { background-color: ${c}; border-radius: 999px; }`);
+                d.get_style_context().add_provider(p, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+                return d;
+            });
+            dots.forEach(d => dotBox.append(d));
+            const previewTitle = new Gtk.Label({
+                label: 'Files — GeniusROS',
+                hexpand: true,
+                halign: Gtk.Align.CENTER,
+                css_classes: ['heading'],
+            });
+            previewBar.append(dotBox);
+            previewBar.append(previewTitle);
+            previewGroup.add(previewBar);
+            page.add(previewGroup);
+
+            const updatePreview = placement => {
+                dotBox.set_spacing(currentSpacing);
+                dots.forEach((d, i) => {
+                    d.set_size_request(currentSize, currentSize);
+                    const p = new Gtk.CssProvider();
+                    const colors = ['#ff5f57', '#febc2e', '#28c840'];
+                    p.load_from_string(currentStyle === 'traffic'
+                        ? `box { background-color: ${colors[i]}; border-radius: 999px; }`
+                        : 'box { background-color: alpha(currentColor, 0.25); border-radius: 4px; }');
+                    d.get_style_context().add_provider(p, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+                });
+                previewBar.remove(dotBox);
+                previewBar.remove(previewTitle);
+                if (placement === 'right') {
+                    previewBar.append(previewTitle);
+                    previewBar.append(dotBox);
+                } else {
+                    previewBar.append(dotBox);
+                    previewBar.append(previewTitle);
+                }
+            };
+
+            const controlsGroup = new Adw.PreferencesGroup({title: 'Window Controls'});
+            const styleRow = new Adw.ComboRow({
+                title: 'Button Style',
+                model: Gtk.StringList.new(['Traffic-Light (macOS-inspired)', 'Traditional']),
+                selected: 0,
+            });
+            const placeRow = new Adw.ComboRow({
+                title: 'Button Placement',
+                model: Gtk.StringList.new(['Left (Top-Left)', 'Right (Top-Right)']),
+                selected: (wmSettings?.get_string('button-layout') ?? '').startsWith('close') ? 0 : 1,
+            });
+            const sizeRow = new Adw.SpinRow({
+                title: 'Button Size (px)',
+                adjustment: new Gtk.Adjustment({lower: 12, upper: 24, step_increment: 1, value: 18}),
+            });
+            const spacingRow = new Adw.SpinRow({
+                title: 'Button Spacing (px)',
+                adjustment: new Gtk.Adjustment({lower: 4, upper: 16, step_increment: 1, value: 8}),
+            });
+
+            const applyAll = () => {
+                const placement = placeRow.get_selected() === 0 ? 'left' : 'right';
+                currentStyle = styleRow.get_selected() === 0 ? 'traffic' : 'traditional';
+                currentSize = Math.round(sizeRow.adjustment.get_value());
+                currentSpacing = Math.round(spacingRow.adjustment.get_value());
+                wmSettings?.set_string('button-layout',
+                    placement === 'left' ? 'close,minimize,maximize:' : ':minimize,maximize,close');
+                writeTheme();
+                updatePreview(placement);
+            };
+
+            styleRow.connect('notify::selected', applyAll);
+            placeRow.connect('notify::selected', applyAll);
+            sizeRow.adjustment.connect('value-changed', applyAll);
+            spacingRow.adjustment.connect('value-changed', applyAll);
+
+            controlsGroup.add(styleRow);
+            controlsGroup.add(placeRow);
+            controlsGroup.add(sizeRow);
+            controlsGroup.add(spacingRow);
+            page.add(controlsGroup);
+
+            const resetGroup = new Adw.PreferencesGroup({title: 'Reset'});
+            const resetRow = new Adw.ActionRow({title: 'Restore Default Window Appearance'});
+            const resetBtn = new Gtk.Button({
+                label: 'Reset',
+                valign: Gtk.Align.CENTER,
+                css_classes: ['destructive-action'],
+            });
+            resetBtn.connect('clicked', () => {
+                styleRow.set_selected(0);
+                placeRow.set_selected(1);
+                sizeRow.adjustment.set_value(18);
+                spacingRow.adjustment.set_value(8);
+                applyAll();
+            });
+            resetRow.add_suffix(resetBtn);
+            resetGroup.add(resetRow);
+            page.add(resetGroup);
+
+            const noteGroup = new Adw.PreferencesGroup({title: 'Compatibility Note'});
+            noteGroup.add(new Adw.ActionRow({
+                title: 'Application Support',
+                subtitle: 'Traffic-light buttons apply to GTK4/Libadwaita and GTK3 client-side decorated windows (including Nautilus, Terminal, and Settings). Reopen already-running apps to pick up updated gtk.css rules.',
+                use_markup: false,
+            }));
+            page.add(noteGroup);
+
             return page;
         };
 
@@ -972,6 +1139,7 @@ class GeniusROSControlCenterApp extends Adw.Application {
         stack.add_named(buildAppearance(), 'appearance');
         stack.add_named(buildDock(), 'dock');
         stack.add_named(buildPanel(), 'panel');
+        stack.add_named(buildWindows(), 'windows');
         stack.add_named(buildQs(), 'qs');
         stack.add_named(buildNotif(), 'notif');
         stack.add_named(buildBanners(), 'banners');
