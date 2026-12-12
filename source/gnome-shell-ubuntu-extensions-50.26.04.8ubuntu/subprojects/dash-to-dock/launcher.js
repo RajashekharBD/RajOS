@@ -110,7 +110,9 @@ export class RajOSLauncher {
         this._searchBar.clear();
 
         const workArea = Main.layoutManager.getWorkAreaForMonitor(monitorIndex);
-        const [w, h] = this.actor.get_size();
+        const w = Math.max(320, Math.min(this._settings.get_int('launcher-width'), workArea.width - 16));
+        const h = Math.max(280, Math.min(this._settings.get_int('launcher-height'), workArea.height - 16));
+        this.actor.set_size(w, h);
         const margin = Math.max(12, this._settings.get_int('floating-margin') || 12);
 
         let x = workArea.x + Math.round((workArea.width - w) / 2);
@@ -148,6 +150,13 @@ export class RajOSLauncher {
             }
             return Clutter.EVENT_PROPAGATE;
         });
+
+        if (!St.Settings.get().enable_animations) {
+            this.actor.opacity = 255;
+            this.actor.translation_y = 0;
+            this._searchBar.focus();
+            return;
+        }
 
         this.actor.ease({
             opacity: 255,

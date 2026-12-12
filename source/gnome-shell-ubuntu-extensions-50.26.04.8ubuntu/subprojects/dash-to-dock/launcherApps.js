@@ -128,14 +128,13 @@ export class LauncherAppsGrid {
         this._clearGrid(this._pinnedGrid);
         this._clearGrid(this._allGrid);
 
-        const showPinned = !this._searchQuery && this._currentCategory === 'All';
-        this._pinnedLabel.visible = showPinned;
-        this._pinnedGrid.visible = showPinned;
+        const favs = showPinned ? AppFavorites.getAppFavorites().getFavorites() : [];
+        const hasPinned = showPinned && favs.length > 0;
+        this._pinnedLabel.visible = hasPinned;
+        this._pinnedGrid.visible = hasPinned;
 
-        if (showPinned) {
-            const favs = AppFavorites.getAppFavorites().getFavorites();
+        if (hasPinned)
             this._populateGrid(this._pinnedGrid, favs, 5);
-        }
 
         const filtered = this._getFilteredApps();
         this._allLabel.text = this._searchQuery
