@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.rajos-quick-settings" path="/org/gnome/shell/extensions/rajos-quick-settings/">
+    <key type="b" name="custom-background-color">
+      <default>false</default>
+      <summary>Use custom background color</summary>
+    </key>
+    <key type="s" name="background-color">
+      <default>'rgb(28, 30, 38)'</default>
+      <summary>Custom background color</summary>
+    </key>
+    <key type="d" name="background-opacity">
+      <default>0.92</default>
+      <summary>Background opacity (0.0 to 1.0)</summary>
+    </key>
+    <key type="i" name="border-radius">
+      <default>20</default>
+      <summary>Menu corner radius in pixels</summary>
+    </key>
+    <key type="b" name="show-border">
+      <default>false</default>
+      <summary>Show outer border</summary>
+    </key>
+    <key type="i" name="border-width">
+      <default>1</default>
+      <summary>Border width in pixels</summary>
+    </key>
+    <key type="s" name="border-color">
+      <default>'rgba(255, 255, 255, 0.14)'</default>
+      <summary>Border color</summary>
+    </key>
+    <key type="i" name="menu-width">
+      <default>380</default>
+      <summary>Menu width in pixels</summary>
+    </key>
+    <key type="i" name="menu-padding">
+      <default>16</default>
+      <summary>Menu padding in pixels</summary>
+    </key>
+    <key type="i" name="tile-radius">
+      <default>14</default>
+      <summary>Tile corner radius in pixels</summary>
+    </key>
+    <key type="i" name="tile-spacing">
+      <default>8</default>
+      <summary>Tile spacing in pixels</summary>
+    </key>
+    <key type="i" name="tile-padding">
+      <default>10</default>
+      <summary>Tile padding in pixels</summary>
+    </key>
+    <key type="s" name="tile-active-color">
+      <default>'rgb(53, 132, 228)'</default>
+      <summary>Active tile background color</summary>
+    </key>
+    <key type="s" name="tile-inactive-color">
+      <default>'rgba(255, 255, 255, 0.10)'</default>
+      <summary>Inactive tile background color</summary>
+    </key>
+    <key type="s" name="slider-active-color">
+      <default>'rgb(53, 132, 228)'</default>
+      <summary>Active slider fill color</summary>
+    </key>
+    <key type="s" name="slider-track-color">
+      <default>'rgba(255, 255, 255, 0.16)'</default>
+      <summary>Slider track background color</summary>
+    </key>
+    <key type="i" name="slider-height">
+      <default>6</default>
+      <summary>Slider track height in pixels</summary>
+    </key>
+  </schema>
+</schemalist>

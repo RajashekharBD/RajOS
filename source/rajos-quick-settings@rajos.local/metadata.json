@@ -1,0 +1,10 @@
+{
+  "uuid": "rajos-quick-settings@rajos.local",
+  "name": "GeniusROS Quick Settings",
+  "description": "Customizable native Quick Settings menu for GeniusROS (GNOME Shell 50.1).",
+  "settings-schema": "org.gnome.shell.extensions.rajos-quick-settings",
+  "shell-version": [
+    "50"
+  ],
+  "version": 1
+}
