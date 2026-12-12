@@ -1,0 +1,10 @@
+{
+  "uuid": "geniusros-gestures@geniusros.local",
+  "name": "GeniusROS Touchpad Gestures",
+  "description": "Native Wayland 3-finger and 4-finger touchpad gesture customization for GeniusROS (GNOME Shell 50.1).",
+  "settings-schema": "org.gnome.shell.extensions.geniusros-gestures",
+  "shell-version": [
+    "50"
+  ],
+  "version": 1
+}

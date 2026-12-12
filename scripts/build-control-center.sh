@@ -7,7 +7,7 @@ STAGE_DIR="$ROOT_DIR/staging/geniusros-control-center"
 APPS_DIR="$ROOT_DIR/staging/xdg_data/applications"
 ICON_DIR="$ROOT_DIR/staging/xdg_data/icons/hicolor/scalable/apps"
 
-SCHEMA_DIR="$ROOT_DIR/staging/geniusros-notifications@geniusros.local/schemas:$ROOT_DIR/staging/rajos-quick-settings@rajos.local/schemas:$ROOT_DIR/staging/rajos-panel@rajos.local/schemas:$ROOT_DIR/staging/rajos-dock@rajos.local/schemas"
+SCHEMA_DIR="$ROOT_DIR/staging/geniusros-gestures@geniusros.local/schemas:$ROOT_DIR/staging/geniusros-notifications@geniusros.local/schemas:$ROOT_DIR/staging/rajos-quick-settings@rajos.local/schemas:$ROOT_DIR/staging/rajos-panel@rajos.local/schemas:$ROOT_DIR/staging/rajos-dock@rajos.local/schemas"
 
 echo "[GeniusROS] Building GeniusROS Control Center..."
 

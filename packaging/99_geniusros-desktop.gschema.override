@@ -1,0 +1,8 @@
+# GeniusROS production desktop defaults (for Step 21 Branding / Step 23 ISO)
+# Install to: /usr/share/glib-2.0/schemas/99_geniusros-desktop.gschema.override
+# Then run: glib-compile-schemas /usr/share/glib-2.0/schemas/
+
+[org.gnome.shell]
+disable-user-extensions=false
+disabled-extensions=['ubuntu-dock@ubuntu.com']
+enabled-extensions=['rajos-dock@rajos.local', 'rajos-panel@rajos.local', 'rajos-quick-settings@rajos.local', 'geniusros-notifications@geniusros.local', 'geniusros-gestures@geniusros.local']

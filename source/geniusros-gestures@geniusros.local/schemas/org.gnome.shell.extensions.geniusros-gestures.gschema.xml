@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.geniusros-gestures" path="/org/gnome/shell/extensions/geniusros-gestures/">
+    <key type="b" name="enabled">
+      <default>true</default>
+      <summary>Enable custom touchpad gestures</summary>
+    </key>
+    <key type="d" name="sensitivity">
+      <default>1.0</default>
+      <summary>Gesture sensitivity multiplier</summary>
+    </key>
+    <key type="i" name="activation-threshold">
+      <default>80</default>
+      <summary>Activation threshold in logical pixels</summary>
+    </key>
+    <key type="b" name="natural-direction">
+      <default>true</default>
+      <summary>Use natural swipe direction</summary>
+    </key>
+
+    <!-- 3-finger gestures -->
+    <key type="b" name="swipe3-left-enabled"><default>false</default><summary>Enable 3-finger swipe left</summary></key>
+    <key type="s" name="swipe3-left-action"><default>'switch-workspaces'</default><summary>3-finger swipe left action</summary></key>
+    <key type="b" name="swipe3-right-enabled"><default>false</default><summary>Enable 3-finger swipe right</summary></key>
+    <key type="s" name="swipe3-right-action"><default>'switch-workspaces'</default><summary>3-finger swipe right action</summary></key>
+    <key type="b" name="swipe3-up-enabled"><default>false</default><summary>Enable 3-finger swipe up</summary></key>
+    <key type="s" name="swipe3-up-action"><default>'overview'</default><summary>3-finger swipe up action</summary></key>
+    <key type="b" name="swipe3-down-enabled"><default>false</default><summary>Enable 3-finger swipe down</summary></key>
+    <key type="s" name="swipe3-down-action"><default>'show-desktop'</default><summary>3-finger swipe down action</summary></key>
+
+    <!-- 4-finger gestures -->
+    <key type="b" name="swipe4-left-enabled"><default>false</default><summary>Enable 4-finger swipe left</summary></key>
+    <key type="s" name="swipe4-left-action"><default>'switch-apps'</default><summary>4-finger swipe left action</summary></key>
+    <key type="b" name="swipe4-right-enabled"><default>false</default><summary>Enable 4-finger swipe right</summary></key>
+    <key type="s" name="swipe4-right-action"><default>'switch-apps'</default><summary>4-finger swipe right action</summary></key>
+    <key type="b" name="swipe4-up-enabled"><default>false</default><summary>Enable 4-finger swipe up</summary></key>
+    <key type="s" name="swipe4-up-action"><default>'app-launcher'</default><summary>4-finger swipe up action</summary></key>
+    <key type="b" name="swipe4-down-enabled"><default>false</default><summary>Enable 4-finger swipe down</summary></key>
+    <key type="s" name="swipe4-down-action"><default>'notifications'</default><summary>4-finger swipe down action</summary></key>
+
+    <!-- Windows-style Keyboard Shortcuts -->
+    <key type="s" name="shortcut-preset"><default>'windows'</default><summary>Keyboard shortcut preset: windows, gnome, or custom</summary></key>
+    <key type="as" name="kb-open-files"><default>['&lt;Super&gt;e']</default><summary>Open Files</summary></key>
+    <key type="as" name="kb-open-settings"><default>['&lt;Super&gt;i']</default><summary>Open System Settings</summary></key>
+    <key type="as" name="kb-show-desktop"><default>['&lt;Super&gt;d']</default><summary>Toggle Show Desktop</summary></key>
+    <key type="as" name="kb-lock-screen"><default>['&lt;Super&gt;l']</default><summary>Lock Screen</summary></key>
+    <key type="as" name="kb-run-dialog"><default>['&lt;Super&gt;r']</default><summary>Run Command Dialog</summary></key>
+    <key type="as" name="kb-system-search"><default>['&lt;Super&gt;s']</default><summary>System Search</summary></key>
+    <key type="as" name="kb-quick-settings"><default>['&lt;Super&gt;a']</default><summary>Quick Settings</summary></key>
+    <key type="as" name="kb-notifications"><default>['&lt;Super&gt;n']</default><summary>Notification Center</summary></key>
+    <key type="as" name="kb-overview"><default>['&lt;Super&gt;Tab']</default><summary>Activities Overview</summary></key>
+    <key type="as" name="kb-screenshot"><default>['&lt;Super&gt;&lt;Shift&gt;s']</default><summary>Screenshot Selection</summary></key>
+    <key type="as" name="kb-minimize-all"><default>['&lt;Super&gt;m']</default><summary>Minimize All Windows</summary></key>
+    <key type="as" name="kb-ws-create"><default>['&lt;Super&gt;&lt;Control&gt;d']</default><summary>Create Workspace</summary></key>
+    <key type="as" name="kb-ws-prev"><default>['&lt;Super&gt;&lt;Control&gt;Left']</default><summary>Previous Workspace</summary></key>
+    <key type="as" name="kb-ws-next"><default>['&lt;Super&gt;&lt;Control&gt;Right']</default><summary>Next Workspace</summary></key>
+    <key type="as" name="kb-ws-close"><default>['&lt;Super&gt;&lt;Control&gt;F4']</default><summary>Close Current Workspace</summary></key>
+    <key type="as" name="kb-sys-monitor"><default>['&lt;Control&gt;&lt;Shift&gt;Escape']</default><summary>System Monitor</summary></key>
+  </schema>
+</schemalist>

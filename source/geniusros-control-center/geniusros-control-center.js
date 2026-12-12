@@ -12,6 +12,7 @@ const SCHEMAS = {
     panel: 'org.gnome.shell.extensions.rajos-panel',
     qs: 'org.gnome.shell.extensions.rajos-quick-settings',
     notif: 'org.gnome.shell.extensions.geniusros-notifications',
+    gestures: 'org.gnome.shell.extensions.geniusros-gestures',
     desktop: 'org.gnome.desktop.interface',
 };
 
@@ -56,6 +57,18 @@ const BANNER_RESET_KEYS = [
     'banner-show-border', 'banner-border-width', 'banner-border-color',
     'banner-width', 'banner-padding', 'banner-show-shadow',
     'banner-title-color', 'banner-body-color', 'banner-close-bg-color',
+];
+
+const GESTURES_RESET_KEYS = [
+    'enabled', 'sensitivity', 'activation-threshold', 'natural-direction',
+    'swipe3-left-enabled', 'swipe3-left-action',
+    'swipe3-right-enabled', 'swipe3-right-action',
+    'swipe3-up-enabled', 'swipe3-up-action',
+    'swipe3-down-enabled', 'swipe3-down-action',
+    'swipe4-left-enabled', 'swipe4-left-action',
+    'swipe4-right-enabled', 'swipe4-right-action',
+    'swipe4-up-enabled', 'swipe4-up-action',
+    'swipe4-down-enabled', 'swipe4-down-action',
 ];
 
 function loadSchema(schemaId) {
@@ -185,6 +198,7 @@ class GeniusROSControlCenterApp extends Adw.Application {
         const sPanel = loadSchema(SCHEMAS.panel);
         const sQs = loadSchema(SCHEMAS.qs);
         const sNotif = loadSchema(SCHEMAS.notif);
+        const sGestures = loadSchema(SCHEMAS.gestures);
         const sDesktop = loadSchema(SCHEMAS.desktop);
 
         const win = new Adw.ApplicationWindow({
@@ -208,6 +222,7 @@ class GeniusROSControlCenterApp extends Adw.Application {
             {id: 'qs', title: 'Quick Settings', icon: 'preferences-system-symbolic', keywords: 'quick settings tile slider menu opacity'},
             {id: 'notif', title: 'Notification Center', icon: 'preferences-system-notifications-symbolic', keywords: 'notifications calendar media cards'},
             {id: 'banners', title: 'Notification Banners', icon: 'dialog-information-symbolic', keywords: 'banner toast popup title close'},
+            {id: 'gestures', title: 'Keyboard & Gestures', icon: 'input-keyboard-symbolic', keywords: 'keyboard shortcut windows super touchpad gesture swipe three four finger wayland'},
             {id: 'about', title: 'About GeniusROS', icon: 'help-about-symbolic', keywords: 'about version ubuntu gnome kernel'},
         ];
 
@@ -653,6 +668,131 @@ class GeniusROSControlCenterApp extends Adw.Application {
             return page;
         };
 
+        const buildGestures = () => {
+            if (!sGestures)
+                return unavailablePage('Keyboard & Gestures', SCHEMAS.gestures);
+            const page = new Adw.PreferencesPage({title: 'Keyboard & Gestures'});
+
+            // 1. Keyboard Shortcuts Section
+            const kbGroup = new Adw.PreferencesGroup({
+                title: 'Keyboard Shortcuts',
+                description: 'Native Wayland keybindings via Mutter (no X11, no xdotool, no host Ubuntu changes).',
+            });
+            kbGroup.add(makeComboRow(
+                sGestures, 'shortcut-preset', 'Shortcut Preset',
+                ['Windows Style (Default)', 'Native GNOME', 'Custom'],
+                ['windows', 'gnome', 'custom']
+            ));
+
+            const kbItems = [
+                ['kb-open-files', 'Open Files', 'Super+E', 'Active'],
+                ['kb-open-settings', 'Open System Settings', 'Super+I', 'Active'],
+                ['kb-show-desktop', 'Toggle Show Desktop', 'Super+D', 'Active'],
+                ['kb-lock-screen', 'Lock Screen', 'Super+L', 'Active'],
+                ['kb-run-dialog', 'Run Command Dialog', 'Super+R', 'Active'],
+                ['kb-system-search', 'System Search', 'Super+S', 'Active'],
+                ['kb-quick-settings', 'Quick Settings', 'Super+A', 'Active'],
+                ['kb-notifications', 'Notification Center', 'Super+N', 'Active'],
+                [null, 'Clipboard History', 'Super+V', 'Pending (no daemon)'],
+                ['kb-overview', 'Activities Overview', 'Super+Tab', 'Active'],
+                ['kb-screenshot', 'Screenshot Selection', 'Super+Shift+S', 'Active'],
+                [null, 'Save Full-screen Screenshot', 'Super+Print', 'Native GNOME'],
+                [null, 'Snap Left / Right / Max / Restore', 'Super+Arrows', 'Native GNOME'],
+                ['kb-minimize-all', 'Minimize All Windows', 'Super+M', 'Active'],
+                ['kb-ws-create', 'Create Workspace', 'Super+Ctrl+D', 'Active'],
+                ['kb-ws-prev', 'Previous Workspace', 'Super+Ctrl+Left', 'Active'],
+                ['kb-ws-next', 'Next Workspace', 'Super+Ctrl+Right', 'Active'],
+                ['kb-ws-close', 'Close Current Workspace', 'Super+Ctrl+F4', 'Active'],
+                [null, 'Pinned Applications', 'Super+1..9', 'Native Dock'],
+                [null, 'Switch Input Language', 'Super+Space', 'Native GNOME'],
+                ['kb-sys-monitor', 'System Monitor', 'Ctrl+Shift+Escape', 'Active'],
+                [null, 'Terminal', 'Ctrl+Alt+T', 'Native Ubuntu'],
+                [null, 'Switch Applications / Close Window', 'Alt+Tab / Alt+F4', 'Native GNOME'],
+            ];
+
+            for (const [key, title, shortcut, status] of kbItems) {
+                const row = new Adw.ActionRow({
+                    title,
+                    subtitle: `${shortcut} · ${status}`,
+                    use_markup: false,
+                });
+                if (key) {
+                    const resetBtn = new Gtk.Button({
+                        label: 'Reset',
+                        valign: Gtk.Align.CENTER,
+                    });
+                    resetBtn.connect('clicked', () => sGestures.reset(key));
+                    row.add_suffix(resetBtn);
+                }
+                kbGroup.add(row);
+            }
+            page.add(kbGroup);
+
+            const kbResetKeys = [
+                'shortcut-preset',
+                ...kbItems.map(i => i[0]).filter(Boolean),
+            ];
+            page.add(makeSectionResetGroup(sGestures, kbResetKeys, 'Reset All Shortcuts'));
+
+            // 2. Touchpad Gestures Section
+            const actionLabels = [
+                'No Action', 'Switch Applications', 'Switch Workspaces',
+                'Show Desktop', 'Activities Overview', 'Application Launcher',
+                'Screenshot Tool', 'Notification Center', 'Quick Settings',
+                'Maximize Window', 'Minimize Window',
+            ];
+            const actionValues = [
+                'none', 'switch-apps', 'switch-workspaces',
+                'show-desktop', 'overview', 'app-launcher',
+                'screenshot', 'notifications', 'quick-settings',
+                'maximize', 'minimize',
+            ];
+
+            const general = new Adw.PreferencesGroup({
+                title: 'Wayland Touchpad Gestures',
+                description: 'Uses native GNOME Shell / Mutter TOUCHPAD_SWIPE events (no X11, no sudo, no background daemon). Individual gestures are disabled by default to avoid overriding native GNOME gestures.',
+            });
+            general.add(makeSwitchRow(sGestures, 'enabled', 'Enable Custom Gestures'));
+            general.add(makeDoubleRow(sGestures, 'sensitivity', 'Gesture Sensitivity', 0.2, 3.0, 0.1, 1));
+            general.add(makeIntRow(sGestures, 'activation-threshold', 'Activation Threshold (px)', 20, 300, 10));
+            general.add(makeSwitchRow(sGestures, 'natural-direction', 'Natural Swipe Direction'));
+            page.add(general);
+
+            const addFingerGroup = (fingers, title) => {
+                const g = new Adw.PreferencesGroup({title});
+                for (const [dir, label] of [
+                    ['left', 'Swipe Left'],
+                    ['right', 'Swipe Right'],
+                    ['up', 'Swipe Up'],
+                    ['down', 'Swipe Down'],
+                ]) {
+                    const prefix = `swipe${fingers}-${dir}`;
+                    g.add(makeSwitchRow(sGestures, `${prefix}-enabled`, `Enable ${fingers}-Finger ${label}`));
+                    g.add(makeComboRow(sGestures, `${prefix}-action`, `${label} Action`, actionLabels, actionValues));
+                }
+                page.add(g);
+            };
+
+            addFingerGroup(3, 'Three-Finger Gestures');
+            addFingerGroup(4, 'Four-Finger Gestures');
+
+            const hw = new Adw.PreferencesGroup({title: 'Hardware Compatibility'});
+            hw.add(new Adw.ActionRow({
+                title: 'Backend',
+                subtitle: 'Native Wayland / libinput via Mutter Clutter.EventType.TOUCHPAD_SWIPE',
+                use_markup: false,
+            }));
+            hw.add(new Adw.ActionRow({
+                title: 'Physical Touchpad Note',
+                subtitle: 'Multi-finger swipe testing requires a Wayland session with a physical touchpad or libinput-compatible device.',
+                use_markup: false,
+            }));
+            page.add(hw);
+
+            page.add(makeSectionResetGroup(sGestures, GESTURES_RESET_KEYS, 'Reset Gesture Settings'));
+            return page;
+        };
+
         const buildAbout = () => {
             const runCmd = cmd => {
                 try {
@@ -835,6 +975,7 @@ class GeniusROSControlCenterApp extends Adw.Application {
         stack.add_named(buildQs(), 'qs');
         stack.add_named(buildNotif(), 'notif');
         stack.add_named(buildBanners(), 'banners');
+        stack.add_named(buildGestures(), 'gestures');
         stack.add_named(buildAbout(), 'about');
 
         const searchEntry = new Gtk.SearchEntry({

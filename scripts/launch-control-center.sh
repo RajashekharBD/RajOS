@@ -7,7 +7,7 @@ STAGE_DIR="$ROOT_DIR/staging/geniusros-control-center"
 STAGE_APP="$STAGE_DIR/geniusros-control-center.js"
 XDG_DATA_HOME="$ROOT_DIR/staging/xdg_data"
 XDG_CONFIG_HOME="$ROOT_DIR/staging/xdg_config"
-SCHEMA_DIR="$ROOT_DIR/staging/geniusros-notifications@geniusros.local/schemas:$ROOT_DIR/staging/rajos-quick-settings@rajos.local/schemas:$ROOT_DIR/staging/rajos-panel@rajos.local/schemas:$ROOT_DIR/staging/rajos-dock@rajos.local/schemas"
+SCHEMA_DIR="$ROOT_DIR/staging/geniusros-gestures@geniusros.local/schemas:$ROOT_DIR/staging/geniusros-notifications@geniusros.local/schemas:$ROOT_DIR/staging/rajos-quick-settings@rajos.local/schemas:$ROOT_DIR/staging/rajos-panel@rajos.local/schemas:$ROOT_DIR/staging/rajos-dock@rajos.local/schemas"
 
 mkdir -p "$XDG_CONFIG_HOME"
 
